@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Blog {
+  id        Int      @id @default(autoincrement())
+  title     String
+  subtitle  String
+  content   String
+  image     String
+  author    String
+  avatar    String
+  tag       String
+  excerpt   String
+  likes     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  thoughts  Thought[]
+}
+
+model Thought {
+  id        Int      @id @default(autoincrement())
+  name      String   @default("Anonymous")
+  text      String
+  likes     Int      @default(0)
+  blogId    Int
+  createdAt DateTime @default(now())
+
+  blog Blog @relation(fields: [blogId], references: [id], onDelete: Cascade)
+
+  @@index([blogId])
+}
